@@ -1,0 +1,6 @@
+/* Portal root */
+
+#modal-root {
+  position: relative;
+  z-index: 9999;
+}
