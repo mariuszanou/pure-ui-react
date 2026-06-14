@@ -1,0 +1,61 @@
+.rui-toast-viewport {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  z-index: 9999;
+}
+
+.rui-toast {
+  min-width: 280px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 16px;
+
+  border-radius: 8px;
+
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.rui-toast--success {
+  border-left: 4px solid green;
+}
+
+.rui-toast--error {
+  border-left: 4px solid red;
+}
+
+.rui-toast--warning {
+  border-left: 4px solid orange;
+}
+
+.rui-toast--info {
+  border-left: 4px solid dodgerblue;
+}
+
+.rui-toast__close {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rui-toast__title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.rui-toast__message {
+  line-height: 1.4;
+}
+
+.rui-toast__action {
+  margin-top: 8px;
+}
