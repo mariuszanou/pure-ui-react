@@ -26,83 +26,175 @@ export default function App() {
   }
 
   return (
-    <div>
+    <main>
       <h1>PureUI React</h1>
 
-      <button className="btn btn-primary btn-lg" onClick={() => setOpen(true)}>
-        Open Modal
-      </button>
-
-      <div style={{ marginTop: "24px" }}>
+      <section>
+        <h2>Modal</h2>
         <button
-          className="btn btn-success btn-md"
-          onClick={() =>
-            toast.show({
-              type: "success",
-              title: "Success",
-              message: "Success message",
-            })
-          }
+          className="btn btn-primary btn-lg"
+          onClick={() => setOpen(true)}
         >
-          Success Toast
+          Open Modal
         </button>
 
-        <button
-          className="btn btn-danger btn-md"
-          onClick={() =>
-            toast.show({
-              type: "error",
-              title: "Error",
-              message: "Error message",
-            })
+        <Modal
+          isOpen={open}
+          onClose={() => setOpen(false)}
+          title="Delete Project"
+          description="This action cannot be undone."
+          footer={
+            <>
+              <button className="btn btn-danger btn-md" onClick={handleCancel}>
+                Cancel
+              </button>
+
+              <button
+                className="btn btn-success btn-md"
+                onClick={handleConfirm}
+              >
+                Confirm
+              </button>
+            </>
           }
         >
-          Error Toast
-        </button>
+          <p>
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Deserunt,
+            asperiores ratione consequuntur voluptatem numquam quod commodi
+            ipsam debitis ipsum laudantium.
+          </p>
 
-        <button
-          className="btn btn-primary btn-md"
-          onClick={() =>
-            toast.show({
-              type: "info",
-              title: "Info",
-              message: "Info message",
-            })
-          }
-        >
-          Info Toast
-        </button>
-      </div>
+          <p>
+            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Deserunt,
+            asperiores ratione consequuntur voluptatem numquam quod commodi
+            ipsam debitis ipsum laudantium.
+          </p>
+        </Modal>
+      </section>
 
-      <Modal
-        isOpen={open}
-        onClose={() => setOpen(false)}
-        title="Delete Project"
-        description="This action cannot be undone."
-        footer={
-          <>
-            <button className="btn btn-danger btn-md" onClick={handleCancel}>
-              Cancel
-            </button>
+      <section>
+        <h2>Toast</h2>
+        <div style={{ marginTop: "24px" }}>
+          <button
+            className="btn btn-success btn-md"
+            onClick={() =>
+              toast.show({
+                type: "success",
+                title: "Success",
+                message: "Success message",
+              })
+            }
+          >
+            Success Toast
+          </button>
 
-            <button className="btn btn-success btn-md" onClick={handleConfirm}>
-              Confirm
-            </button>
-          </>
-        }
-      >
-        <p>
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Deserunt,
-          asperiores ratione consequuntur voluptatem numquam quod commodi ipsam
-          debitis ipsum laudantium.
-        </p>
+          <button
+            className="btn btn-danger btn-md"
+            onClick={() =>
+              toast.show({
+                type: "error",
+                title: "Error",
+                message: "Error message",
+              })
+            }
+          >
+            Error Toast
+          </button>
 
-        <p>
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Deserunt,
-          asperiores ratione consequuntur voluptatem numquam quod commodi ipsam
-          debitis ipsum laudantium.
-        </p>
-      </Modal>
-    </div>
+          <button
+            className="btn btn-primary btn-md"
+            onClick={() =>
+              toast.show({
+                type: "info",
+                title: "Info",
+                message: "Info message",
+              })
+            }
+          >
+            Info Toast
+          </button>
+
+          <button
+            className="btn btn-warning btn-md"
+            onClick={() =>
+              toast.show({
+                type: "warning",
+                title: "Warning",
+                message: "Please review your changes before continuing.",
+              })
+            }
+          >
+            Warning Toast
+          </button>
+
+          {/* Duration */}
+          <button
+            className="btn btn-secondary btn-md"
+            onClick={() =>
+              toast.show({
+                type: "info",
+                title: "Long Duration",
+                message: "This toast stays visible for 10 seconds.",
+                duration: 10000,
+              })
+            }
+          >
+            Long Toast
+          </button>
+
+          {/* Action */}
+          <button
+            className="btn btn-primary btn-md"
+            onClick={() =>
+              toast.show({
+                type: "success",
+                title: "File Deleted",
+                message: "Your project has been deleted.",
+                action: {
+                  label: "Undo",
+                  onClick: () => {
+                    toast.show({
+                      type: "info",
+                      title: "Restored",
+                      message: "Project restored successfully.",
+                    });
+                  },
+                },
+              })
+            }
+          >
+            Toast with Action
+          </button>
+
+          {/* Multiple Toast (Stacking) */}
+          <button
+            className="btn btn-dark btn-md"
+            onClick={() => {
+              ["One", "Two", "Three", "Four"].forEach((label, index) => {
+                setTimeout(() => {
+                  toast.show({
+                    type: "info",
+                    title: `Toast ${label}`,
+                    message: `Stacked notification ${label}`,
+                  });
+                }, index * 150);
+              });
+            }}
+          >
+            Stack Demo
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Accordion</h2>
+      </section>
+      <section>
+        <h2>Tooltip</h2>
+      </section>
+      <section>
+        <h2>Dropdown</h2>
+      </section>
+    </main>
   );
 }

@@ -6,7 +6,7 @@ const ToastContext = createContext(null);
 
 let idCounter = 0;
 
-export function ToastProvider({ children }) {
+export function ToastProvider({ children, placement = "top-right" }) {
   const [toasts, setToasts] = useState([]);
 
   const removeToast = useCallback((id) => {
@@ -55,7 +55,11 @@ export function ToastProvider({ children }) {
       {children}
 
       {createPortal(
-        <ToastViewport toasts={toasts} onDismiss={removeToast} />,
+        <ToastViewport
+          toasts={toasts}
+          placement={placement}
+          onDismiss={removeToast}
+        />,
         document.body,
       )}
     </ToastContext.Provider>
