@@ -30,7 +30,7 @@ body.modal-open {
 
 /* Overlay */
 
-.rui-modal__overlay {
+.modal__overlay {
   position: fixed;
   inset: 0;
   background: rgba(6, 7, 10, 0.7);
@@ -41,7 +41,7 @@ body.modal-open {
 
 /* Dialog */
 
-.rui-modal__dialog {
+.modal__dialog {
   position: fixed;
   z-index: 25;
   top: 50%;
@@ -59,7 +59,7 @@ body.modal-open {
 
 /* Animate dialog when open */
 
-.modal.is-open .rui-modal__dialog {
+.modal.is-open .modal__dialog {
   transform: translate(-50%, -50%) scale(1);
 }
 

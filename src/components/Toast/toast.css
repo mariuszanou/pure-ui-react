@@ -1,4 +1,4 @@
-.rui-toast-viewport {
+.toast-viewport {
   position: fixed;
   top: 20px;
   right: 20px;
@@ -11,84 +11,180 @@
   pointer-events: none;
 }
 
-.rui-toast {
-  min-width: 280px;
-  pointer-events: auto;
+/* ── Toast card ────────────────────────────────────────── */
+.toast {
+  pointer-events: auto; /* toasts capture interaction */
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 12px 16px;
-
-  border-radius: 8px;
-
-  background: white;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  min-width: 18rem;
 }
 
-.rui-toast--success {
-  border-left: 4px solid green;
+.toast__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
 }
 
-.rui-toast--error {
-  border-left: 4px solid red;
+.toast__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--bg);
 }
 
-.rui-toast--warning {
-  border-left: 4px solid orange;
+.toast__message {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(11, 12, 15, 0.85);
 }
 
-.rui-toast--info {
-  border-left: 4px solid dodgerblue;
-}
-
-.rui-toast__close {
+.toast__close {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
   border: none;
   background: transparent;
+  color: var(--bg);
   cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  border-radius: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+  padding: 0;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
 }
 
-.rui-toast__title {
-  font-weight: 600;
-  margin-bottom: 4px;
+.toast__close:hover {
+  opacity: 1;
+  background: rgba(11, 12, 15, 0.08);
+}
+.toast__close:focus-visible {
+  outline: 2px solid var(--bg);
+  outline-offset: 2px;
 }
 
-.rui-toast__message {
-  line-height: 1.4;
+/* ── Variant styles ──────────────────────────────────────── */
+.toast--default {
+  background: var(--text);
+  color: var(--bg);
 }
 
-.rui-toast__action {
+.toast--success {
+  background: var(--green);
+  color: #fff;
+}
+.toast--success .toast__title {
+  color: #fff;
+}
+.toast--success .toast__message {
+  color: rgba(255, 255, 255, 0.9);
+}
+.toast--success .toast__close {
+  color: #fff;
+}
+.toast--success .toast__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.toast--info {
+  background: var(--blue);
+  color: #fff;
+}
+.toast--info .toast__title {
+  color: #fff;
+}
+.toast--info .toast__message {
+  color: rgba(255, 255, 255, 0.9);
+}
+.toast--info .toast__close {
+  color: #fff;
+}
+.toast--info .toast__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.toast--warning {
+  background: var(--orange);
+  color: #fff;
+}
+.toast--warning .toast__title {
+  color: #fff;
+}
+.toast--warning .toast__message {
+  color: rgba(255, 255, 255, 0.9);
+}
+.toast--warning .toast__close {
+  color: #fff;
+}
+.toast--warning .toast__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.toast--error {
+  background: var(--red);
+  color: #fff;
+}
+.toast--error .toast__title {
+  color: #fff;
+}
+.toast--error .toast__message {
+  color: rgba(255, 255, 255, 0.9);
+}
+.toast--error .toast__close {
+  color: #fff;
+}
+.toast--error .toast__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.toast__action {
   margin-top: 8px;
 }
 
-.rui-toast-viewport--top-left {
+.toast-viewport--top-left {
   top: 20px;
   left: 20px;
 }
 
-.rui-toast-viewport--top-center {
+.toast-viewport--top-center {
   top: 20px;
   left: 50%;
   transform: translateX(-50%);
 }
 
-.rui-toast-viewport--top-right {
+.toast-viewport--top-right {
   top: 20px;
   right: 20px;
 }
 
-.rui-toast-viewport--bottom-left {
+.toast-viewport--bottom-left {
   bottom: 20px;
   left: 20px;
 }
 
-.rui-toast-viewport--bottom-center {
+.toast-viewport--bottom-center {
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
 }
 
-.rui-toast-viewport--bottom-right {
+.toast-viewport--bottom-right {
   bottom: 20px;
   right: 20px;
 }

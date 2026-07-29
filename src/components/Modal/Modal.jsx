@@ -28,11 +28,11 @@ export function Modal({
   if (!root) return null;
 
   const content = (
-    <div className={`modal rui-modal ${isOpen ? "is-open" : ""}`}>
-      <div className="modal__overlay rui-modal__overlay" onClick={onClose} />
+    <div className={`modal modal ${isOpen ? "is-open" : ""}`}>
+      <div className="modal__overlay modal__overlay" onClick={onClose} />
 
       <div
-        className="modal__dialog rui-modal__dialog"
+        className="modal__dialog modal__dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
@@ -40,7 +40,7 @@ export function Modal({
         ref={dialogRef}
       >
         <button
-          className="modal__close rui-modal__close"
+          className="modal__close modal__close"
           aria-label="Close modal"
           onClick={onClose}
         >
@@ -48,7 +48,7 @@ export function Modal({
         </button>
 
         {title && (
-          <h2 id={titleId} className="modal__title rui-modal__title">
+          <h2 id={titleId} className="modal__title modal__title">
             {title}
           </h2>
         )}
@@ -56,19 +56,17 @@ export function Modal({
         {description && (
           <p
             id={descriptionId}
-            className="modal__description rui-modal__description"
+            className="modal__description modal__description"
           >
             {description}
           </p>
         )}
 
-        <div className="modal__content modal__body rui-modal__content">
+        <div className="modal__content modal__body modal__content">
           {children}
         </div>
 
-        {footer && (
-          <div className="modal__footer rui-modal__footer">{footer}</div>
-        )}
+        {footer && <div className="modal__footer modal__footer">{footer}</div>}
       </div>
     </div>
   );
