@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Modal } from "./components/Modal/Modal.jsx";
 import { useToast } from "./components/Toast/useToast.js";
 import { Accordion } from "./components/Accordion";
+import { Tooltip } from "./components/Tooltip";
 
 export default function App() {
   const [open, setOpen] = useState(false);
@@ -30,6 +31,7 @@ export default function App() {
     <main>
       <h1>PureUI React</h1>
 
+      {/* Modal */}
       <section>
         <h2>Modal</h2>
         <button
@@ -73,6 +75,7 @@ export default function App() {
         </Modal>
       </section>
 
+      {/* Toast */}
       <section>
         <h2>Toast</h2>
         <div style={{ marginTop: "24px" }}>
@@ -187,6 +190,7 @@ export default function App() {
         </div>
       </section>
 
+      {/* Accordion */}
       <section>
         <h2>Accordion</h2>
 
@@ -217,12 +221,42 @@ export default function App() {
         </Accordion>
       </section>
 
+      {/* Tooltip */}
       <section>
         <h2>Tooltip</h2>
+
+        <Tooltip content="Delete this project">
+          <button className="btn btn-danger btn-md">Delete</button>
+        </Tooltip>
+
+        <br />
+        <br />
+
+        <Tooltip placement="right" content="Save your changes">
+          <button className="btn btn-success btn-md">Save</button>
+        </Tooltip>
+
+        <br />
+        <br />
+
+        <Tooltip placement="bottom" content="Undo your changes">
+          <button className="btn btn-blue btn-md">Undo</button>
+        </Tooltip>
+
+        <br />
+        <br />
+
+        <Tooltip placement="left" content="Restore">
+          <button className="btn btn-secondary btn-md">Restore</button>
+        </Tooltip>
       </section>
+
+      {/* Dropdown */}
       <section>
         <h2>Dropdown</h2>
       </section>
+
+      {/* Tabs */}
     </main>
   );
 }

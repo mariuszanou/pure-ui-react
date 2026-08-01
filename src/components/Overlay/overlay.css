@@ -1,0 +1,56 @@
+.rui-overlay {
+  --rui-overlay-background: var(--surface-inverse);
+
+  background: var(--rui-overlay-background);
+  border-radius: 0.5rem;
+
+  position: absolute;
+  pointer-events: auto;
+}
+
+.rui-overlay__arrow {
+  position: absolute;
+
+  width: 1.2rem;
+  height: 1.2rem;
+
+  transform: rotate(45deg);
+
+  background: var(--rui-overlay-background);
+}
+
+/* Top */
+
+.rui-overlay--top .rui-overlay__arrow {
+  bottom: -6px;
+  left: 50%;
+
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Bottom */
+
+.rui-overlay--bottom .rui-overlay__arrow {
+  top: -6px;
+  left: 50%;
+
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Left */
+
+.rui-overlay--left .rui-overlay__arrow {
+  top: 50%;
+  right: -6px;
+
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Right */
+
+.rui-overlay--right .rui-overlay__arrow {
+  top: 50%;
+  left: -6px;
+
+  transform: translateY(-50%) rotate(45deg);
+}
