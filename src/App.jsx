@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Modal } from "./components/Modal/Modal.jsx";
 import { useToast } from "./components/Toast/useToast.js";
+import { Accordion } from "./components/Accordion";
 
 export default function App() {
   const [open, setOpen] = useState(false);
@@ -188,7 +189,34 @@ export default function App() {
 
       <section>
         <h2>Accordion</h2>
+
+        <Accordion multiple defaultOpen={["intro"]}>
+          <Accordion.Item value="intro">
+            <Accordion.Header>What is PureUI?</Accordion.Header>
+
+            <Accordion.Panel>
+              PureUI is a framework-agnostic UI library built with
+              accessibility, performance, and composability in mind.
+            </Accordion.Panel>
+          </Accordion.Item>
+
+          <Accordion.Item value="installation">
+            <Accordion.Header>Installation</Accordion.Header>
+
+            <Accordion.Panel>npm install @pureui/react</Accordion.Panel>
+          </Accordion.Item>
+
+          <Accordion.Item value="react">
+            <Accordion.Header>React Support</Accordion.Header>
+
+            <Accordion.Panel>
+              Built with modern React patterns including Context, Hooks, and
+              compound components.
+            </Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
       </section>
+
       <section>
         <h2>Tooltip</h2>
       </section>

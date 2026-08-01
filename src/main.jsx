@@ -11,6 +11,7 @@ import "./styles/index.css";
 
 import "./components/Modal/modal.css";
 import "./components/Toast/toast.css";
+import "./components/Accordion/accordion.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
