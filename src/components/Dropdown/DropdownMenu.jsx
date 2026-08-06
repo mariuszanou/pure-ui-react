@@ -37,7 +37,7 @@ export function DropdownMenu({ children }) {
       middleware={dropdownPreset}
       arrow={false}
     >
-      <div ref={menuRef} className="rui-dropdown__menu" role="menu">
+      <div ref={menuRef} className="dropdown__menu" role="menu">
         {children}
       </div>
     </Overlay>

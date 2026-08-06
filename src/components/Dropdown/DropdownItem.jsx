@@ -20,7 +20,7 @@ export function DropdownItem({ children, onSelect, disabled = false }) {
       type="button"
       role="menuitem"
       tabIndex={-1}
-      className="rui-dropdown__item"
+      className="dropdown__item"
       disabled={disabled}
       onClick={handleClick}
     >

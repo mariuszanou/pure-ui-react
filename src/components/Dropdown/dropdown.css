@@ -1,3 +1,93 @@
-.rui-dropdown__item:focus {
-  background-color: red;
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+  white-space: nowrap;
+}
+
+.dropdown__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.dropdown__toggle:hover,
+.dropdown.is-open .dropdown__toggle {
+  background: var(--border);
+  border-color: var(--border-2);
+}
+
+/* Chevron icon */
+.dropdown__toggle .chevron {
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: transform 0.2s var(--ease-out-expo);
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.dropdown .dropdown__toggle[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* ── Menu ────────────────────────────────────────────────── */
+.dropdown__menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  min-width: 12rem;
+  list-style: none;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  padding: 0.35rem;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+
+.dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  border-radius: 0.4rem;
+  color: var(--text-2);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.1s,
+    color 0.1s;
+}
+
+.dropdown__item:focus,
+.dropdown__item:hover {
+  background: var(--border);
+  color: var(--text);
+  outline: none;
 }
