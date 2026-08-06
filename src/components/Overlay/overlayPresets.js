@@ -17,3 +17,17 @@ export const tooltipPreset = [
     padding: 8,
   }),
 ];
+
+export const dropdownPreset = [
+  offset(4),
+
+  flip(),
+
+  shift({
+    padding: 8,
+  }),
+
+  hide({
+    padding: 8,
+  }),
+];

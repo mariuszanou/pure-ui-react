@@ -1,0 +1,3 @@
+.rui-dropdown__item:focus {
+  background-color: red;
+}

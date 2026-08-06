@@ -3,6 +3,7 @@ import { Modal } from "./components/Modal/Modal.jsx";
 import { useToast } from "./components/Toast/useToast.js";
 import { Accordion } from "./components/Accordion";
 import { Tooltip } from "./components/Tooltip";
+import { Dropdown } from "./components/Dropdown";
 
 export default function App() {
   const [open, setOpen] = useState(false);
@@ -254,6 +255,20 @@ export default function App() {
       {/* Dropdown */}
       <section>
         <h2>Dropdown</h2>
+
+        <Dropdown>
+          <Dropdown.Trigger>Actions</Dropdown.Trigger>
+
+          <Dropdown.Menu>
+            <Dropdown.Item onSelect={() => console.log("Edit selected")}>
+              Edit
+            </Dropdown.Item>
+
+            <Dropdown.Item>Duplicate</Dropdown.Item>
+
+            <Dropdown.Item>Delete</Dropdown.Item>
+          </Dropdown.Menu>
+        </Dropdown>
       </section>
 
       {/* Tabs */}
