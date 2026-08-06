@@ -225,30 +225,30 @@ export default function App() {
       <section>
         <h2>Tooltip</h2>
 
-        <Tooltip content="Delete this project">
-          <button className="btn btn-danger btn-md">Delete</button>
-        </Tooltip>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "1rem",
+            alignItems: "center",
+          }}
+        >
+          <Tooltip content="Delete this project" placement="top">
+            <button className="btn btn-danger btn-md">Delete</button>
+          </Tooltip>
 
-        <br />
-        <br />
+          <Tooltip content="Save your changes" placement="right">
+            <button className="btn btn-success btn-md">Save</button>
+          </Tooltip>
 
-        <Tooltip placement="right" content="Save your changes">
-          <button className="btn btn-success btn-md">Save</button>
-        </Tooltip>
+          <Tooltip content="Undo" placement="bottom">
+            <button className="btn btn-blue btn-md">Undo</button>
+          </Tooltip>
 
-        <br />
-        <br />
-
-        <Tooltip placement="bottom" content="Undo your changes">
-          <button className="btn btn-blue btn-md">Undo</button>
-        </Tooltip>
-
-        <br />
-        <br />
-
-        <Tooltip placement="left" content="Restore">
-          <button className="btn btn-secondary btn-md">Restore</button>
-        </Tooltip>
+          <Tooltip content="Restore" placement="left">
+            <button className="btn btn-secondary btn-md">Restore</button>
+          </Tooltip>
+        </div>
       </section>
 
       {/* Dropdown */}

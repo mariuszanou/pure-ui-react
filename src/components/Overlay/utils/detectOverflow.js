@@ -1,18 +1,22 @@
+/**
+ * Detects viewport overflow.
+ */
 export function detectOverflow({ x, y, overlayRect, padding = 8 }) {
-  const viewportLeft = window.scrollX;
-  const viewportTop = window.scrollY;
+  const left = window.scrollX + padding;
 
-  const viewportRight = viewportLeft + window.innerWidth;
+  const top = window.scrollY + padding;
 
-  const viewportBottom = viewportTop + window.innerHeight;
+  const right = window.scrollX + window.innerWidth - padding;
+
+  const bottom = window.scrollY + window.innerHeight - padding;
 
   return {
-    left: x < viewportLeft + padding,
+    left: x < left,
 
-    right: x + overlayRect.width > viewportRight - padding,
+    right: x + overlayRect.width > right,
 
-    top: y < viewportTop + padding,
+    top: y < top,
 
-    bottom: y + overlayRect.height > viewportBottom - padding,
+    bottom: y + overlayRect.height > bottom,
   };
 }

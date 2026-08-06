@@ -22,8 +22,9 @@
 /* Top */
 
 .rui-overlay--top .rui-overlay__arrow {
-  bottom: -6px;
-  left: 50%;
+  left: var(--rui-overlay-arrow-x);
+
+  bottom: -0.5rem;
 
   transform: translateX(-50%) rotate(45deg);
 }
@@ -31,17 +32,16 @@
 /* Bottom */
 
 .rui-overlay--bottom .rui-overlay__arrow {
-  top: -6px;
-  left: 50%;
+  top: -0.5rem;
 
-  transform: translateX(-50%) rotate(45deg);
+  left: var(--rui-overlay-arrow-x);
 }
 
 /* Left */
 
 .rui-overlay--left .rui-overlay__arrow {
-  top: 50%;
-  right: -6px;
+  top: var(--rui-overlay-arrow-y);
+  right: -0.5rem;
 
   transform: translateY(-50%) rotate(45deg);
 }
@@ -49,8 +49,8 @@
 /* Right */
 
 .rui-overlay--right .rui-overlay__arrow {
-  top: 50%;
-  left: -6px;
+  top: var(--rui-overlay-arrow-y);
+  left: -0.5rem;
 
   transform: translateY(-50%) rotate(45deg);
 }

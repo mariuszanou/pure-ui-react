@@ -1,70 +1,36 @@
-import { useId, useRef, useState, cloneElement } from "react";
+import { useRef, useState } from "react";
 
 import { Overlay } from "../Overlay/Overlay.jsx";
-import { TooltipContent } from "./TooltipContent.jsx";
 
-export function Tooltip({ children, content, placement = "top", offset = 8 }) {
-  const [isOpen, setIsOpen] = useState(false);
+import { tooltipPreset } from "../Overlay/overlayPresets.js";
 
+export function Tooltip({ children, content, placement = "top" }) {
   const triggerRef = useRef(null);
 
-  const tooltipId = useId();
-
-  const openTimer = useRef();
-  const closeTimer = useRef();
-
-  const trigger = cloneElement(children, {
-    ref: triggerRef,
-    "aria-describedby": isOpen ? tooltipId : undefined,
-
-    onMouseEnter: (event) => {
-      children.props.onMouseEnter?.(event);
-      setIsOpen(true);
-    },
-
-    onMouseLeave: (event) => {
-      children.props.onMouseLeave?.(event);
-      setIsOpen(false);
-    },
-
-    onFocus: (event) => {
-      children.props.onFocus?.(event);
-      setIsOpen(true);
-    },
-
-    onBlur: (event) => {
-      children.props.onBlur?.(event);
-      setIsOpen(false);
-    },
-  });
-
-  function open() {
-    clearTimeout(closeTimer.current);
-
-    openTimer.current = setTimeout(() => {
-      setIsOpen(true);
-    }, delay);
-  }
-
-  function close() {
-    clearTimeout(openTimer.current);
-
-    closeTimer.current = setTimeout(() => {
-      setIsOpen(false);
-    }, closeDelay);
-  }
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      {trigger}
+      <span
+        ref={triggerRef}
+        className="rui-tooltip-trigger"
+        onMouseEnter={() => setIsOpen(true)}
+        onMouseLeave={() => setIsOpen(false)}
+        onFocus={() => setIsOpen(true)}
+        onBlur={() => setIsOpen(false)}
+      >
+        {children}
+      </span>
 
       <Overlay
         isOpen={isOpen}
         triggerRef={triggerRef}
         placement={placement}
-        offset={offset}
+        middleware={tooltipPreset}
       >
-        <TooltipContent id={tooltipId}>{content}</TooltipContent>
+        <div role="tooltip" className="rui-tooltip">
+          {content}
+        </div>
       </Overlay>
     </>
   );

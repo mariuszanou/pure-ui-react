@@ -1,16 +1,22 @@
 import { useRef } from "react";
 
 import { OverlayContext } from "./OverlayContext.jsx";
+
 import { Portal } from "./Portal.jsx";
+
 import { usePosition } from "./hooks/usePosition.js";
 
 export function Overlay({
   isOpen,
-  placement = "top",
-  offset = 8,
-  arrow = true,
   triggerRef,
+
+  placement = "top",
+
+  middleware = [],
+
   children,
+
+  arrow = true,
 }) {
   const overlayRef = useRef(null);
 
@@ -19,19 +25,19 @@ export function Overlay({
     triggerRef,
     overlayRef,
     placement,
-    offset,
+    middleware,
   });
 
-  if (!isOpen) {
+  if (!isOpen || position.hidden) {
     return null;
   }
 
   return (
     <OverlayContext.Provider
       value={{
-        placement,
         triggerRef,
         overlayRef,
+        placement: position.placement,
       }}
     >
       <Portal>
@@ -40,9 +46,16 @@ export function Overlay({
           className={`rui-overlay rui-overlay--${position.placement}`}
           style={{
             position: "absolute",
+
             left: position.x,
+
             top: position.y,
-            zIndex: 1000,
+
+            "--rui-overlay-arrow-x":
+              position.arrow.x != null ? `${position.arrow.x}px` : undefined,
+
+            "--rui-overlay-arrow-y":
+              position.arrow.y != null ? `${position.arrow.y}px` : undefined,
           }}
         >
           {children}
