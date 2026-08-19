@@ -15,6 +15,7 @@ import "./components/Accordion/accordion.css";
 import "./components/Overlay/overlay.css";
 import "./components/Tooltip/tooltip.css";
 import "./components/Dropdown/dropdown.css";
+import "./components/Tabs/tabs.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

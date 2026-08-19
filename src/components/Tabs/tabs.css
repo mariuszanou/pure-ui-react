@@ -1,0 +1,91 @@
+.rui-tabs {
+  width: 100%;
+}
+
+.rui-tabs__list {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.rui-tabs__list--vertical {
+  flex-direction: column;
+  border-bottom: 0;
+  border-right: 1px solid #d1d5db;
+}
+
+.rui-tabs__trigger {
+  position: relative;
+
+  padding: 0.625rem 1rem;
+
+  border: 0;
+  background: transparent;
+
+  color: #4b5563;
+
+  font: inherit;
+  cursor: pointer;
+
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.rui-tabs__trigger:hover {
+  background: #f3f4f6;
+}
+
+.rui-tabs__trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.rui-tabs__trigger.is-active {
+  color: #111827;
+  font-weight: 600;
+}
+
+.rui-tabs__trigger.is-active::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: -1px;
+
+  height: 2px;
+
+  background: currentColor;
+}
+
+.rui-tabs__list--vertical .rui-tabs__trigger {
+  text-align: left;
+}
+
+.rui-tabs__list--vertical .rui-tabs__trigger.is-active::after {
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  left: auto;
+
+  width: 2px;
+  height: auto;
+}
+
+.rui-tabs__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rui-tabs__panel {
+  padding: 1rem 0;
+
+  outline: none;
+}
+
+.rui-tabs__panel:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

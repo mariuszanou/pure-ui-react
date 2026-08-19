@@ -4,6 +4,7 @@ import { useToast } from "./components/Toast/useToast.js";
 import { Accordion } from "./components/Accordion";
 import { Tooltip } from "./components/Tooltip";
 import { Dropdown } from "./components/Dropdown";
+import { Tabs } from "./components/Tabs/Tabs.jsx";
 
 export default function App() {
   const [open, setOpen] = useState(false);
@@ -272,6 +273,66 @@ export default function App() {
       </section>
 
       {/* Tabs */}
+      <section>
+        <h2>Tabs</h2>
+
+        <h3>Automatic Activation</h3>
+
+        <Tabs defaultValue="overview" activationMode="automatic">
+          <Tabs.List>
+            <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+
+            <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
+
+            <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
+          </Tabs.List>
+
+          <Tabs.Panel value="overview">
+            <h4>Overview</h4>
+            <p>This is the project overview.</p>
+          </Tabs.Panel>
+
+          <Tabs.Panel value="activity">
+            <h4>Activity</h4>
+            <p>Recent project activity appears here.</p>
+          </Tabs.Panel>
+
+          <Tabs.Panel value="settings">
+            <h4>Settings</h4>
+            <p>Configure your project settings here.</p>
+          </Tabs.Panel>
+        </Tabs>
+
+        <br />
+        <br />
+
+        <h3>Manual Activation</h3>
+
+        <Tabs defaultValue="account" activationMode="manual">
+          <Tabs.List>
+            <Tabs.Trigger value="account">Account</Tabs.Trigger>
+
+            <Tabs.Trigger value="security">Security</Tabs.Trigger>
+
+            <Tabs.Trigger value="notifications">Notifications</Tabs.Trigger>
+          </Tabs.List>
+
+          <Tabs.Panel value="account">
+            <h4>Account</h4>
+            <p>Manage your account information.</p>
+          </Tabs.Panel>
+
+          <Tabs.Panel value="security">
+            <h4>Security</h4>
+            <p>Manage passwords and security settings.</p>
+          </Tabs.Panel>
+
+          <Tabs.Panel value="notifications">
+            <h4>Notifications</h4>
+            <p>Configure notification preferences.</p>
+          </Tabs.Panel>
+        </Tabs>
+      </section>
     </main>
   );
 }
