@@ -1,10 +1,7 @@
 import { useState } from "react";
-import { Modal } from "./components/Modal/Modal.jsx";
 import { useToast } from "./components/Toast/useToast.js";
-import { Accordion } from "./components/Accordion";
-import { Tooltip } from "./components/Tooltip";
-import { Dropdown } from "./components/Dropdown";
-import { Tabs } from "./components/Tabs/Tabs.jsx";
+
+import { Accordion, Dropdown, Modal, Tabs, Toast, Tooltip } from "./index.js";
 
 export default function App() {
   const [open, setOpen] = useState(false);
