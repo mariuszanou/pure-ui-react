@@ -22,6 +22,9 @@ export function Dropdown({ children }) {
 
   const close = useCallback(() => {
     setIsOpen(false);
+    // Reset so the next open (e.g. via click or Tab back in) doesn't
+    // inherit "last" from a previous ArrowUp-triggered open.
+    setInitialFocus("first");
   }, []);
 
   const toggle = useCallback(() => {
@@ -33,7 +36,9 @@ export function Dropdown({ children }) {
 
     refs: [triggerRef, menuRef],
 
-    onOutsideClick: () => setIsOpen(false),
+    // Route through close() so state resets consistently, no matter
+    // how the menu is dismissed.
+    onOutsideClick: () => close(),
   });
 
   useEscapeKey({

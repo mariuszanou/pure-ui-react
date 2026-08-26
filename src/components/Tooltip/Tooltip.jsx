@@ -1,13 +1,36 @@
-import { useRef, useState } from "react";
+import { cloneElement, useId, useRef, useState } from "react";
 
 import { Overlay } from "../Overlay/Overlay.jsx";
 
 import { tooltipPreset } from "../Overlay/overlayPresets.js";
 
+import { TooltipContent } from "./TooltipContent.jsx";
+
 export function Tooltip({ children, content, placement = "top" }) {
   const triggerRef = useRef(null);
 
   const [isOpen, setIsOpen] = useState(false);
+
+  const tooltipId = useId();
+
+  function hide() {
+    setIsOpen(false);
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === "Escape") {
+      hide();
+    }
+  }
+
+  // The trigger's own child (not the wrapping span) needs the
+  // aria-describedby, since that's the element that actually receives
+  // focus — screen readers read the description off the focused node.
+  const describedChild = cloneElement(children, {
+    "aria-describedby": children.props["aria-describedby"]
+      ? `${children.props["aria-describedby"]} ${tooltipId}`
+      : tooltipId,
+  });
 
   return (
     <>
@@ -15,11 +38,12 @@ export function Tooltip({ children, content, placement = "top" }) {
         ref={triggerRef}
         className="rui-tooltip-trigger"
         onMouseEnter={() => setIsOpen(true)}
-        onMouseLeave={() => setIsOpen(false)}
+        onMouseLeave={hide}
         onFocus={() => setIsOpen(true)}
-        onBlur={() => setIsOpen(false)}
+        onBlur={hide}
+        onKeyDown={handleKeyDown}
       >
-        {children}
+        {describedChild}
       </span>
 
       <Overlay
@@ -28,9 +52,7 @@ export function Tooltip({ children, content, placement = "top" }) {
         placement={placement}
         middleware={tooltipPreset}
       >
-        <div role="tooltip" className="rui-tooltip">
-          {content}
-        </div>
+        <TooltipContent id={tooltipId}>{content}</TooltipContent>
       </Overlay>
     </>
   );

@@ -5,12 +5,6 @@ export function Toast({ title, message, type, duration, action, onDismiss }) {
   const startTimeRef = useRef(0);
   const remainingRef = useRef(duration);
 
-  // useEffect(() => {
-  //   const timeout = setTimeout(onDismiss, duration);
-
-  //   return () => clearTimeout(timeout);
-  // }, [duration, onDismiss]);
-
   function startTimer() {
     startTimeRef.current = Date.now();
 

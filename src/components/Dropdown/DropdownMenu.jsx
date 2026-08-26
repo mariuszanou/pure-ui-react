@@ -22,10 +22,14 @@ export function DropdownMenu({ children }) {
       return;
     }
 
+    // preventScroll: the menu is already positioned right next to its
+    // trigger, so there's nothing that needs scrolling into view — and
+    // without this, focusing a portaled element can trigger a jump to
+    // wherever the browser thinks "into view" means for the window.
     if (initialFocus === "last") {
-      items[items.length - 1].focus();
+      items[items.length - 1].focus({ preventScroll: true });
     } else {
-      items[0].focus();
+      items[0].focus({ preventScroll: true });
     }
   }, [isOpen, initialFocus, menuRef]);
 

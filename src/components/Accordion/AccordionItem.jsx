@@ -14,7 +14,9 @@ export function AccordionItem({ value, children, disabled = false }) {
         disabled,
       }}
     >
-      <div className={`accordion__item ${disabled ? "is-disabled" : ""}`}>
+      <div
+        className={`accordion__item ${isOpen ? "is-open" : ""} ${disabled ? "is-disabled" : ""}`}
+      >
         {children}
       </div>
     </AccordionItemContext.Provider>

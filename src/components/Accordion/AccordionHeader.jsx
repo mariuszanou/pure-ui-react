@@ -18,11 +18,6 @@ export function AccordionHeader({ children }) {
         id={`accordion-header-${value}`}
       >
         <span>{children}</span>
-
-        <span
-          className={`accordion__icon ${isOpen ? "is-open" : ""}`}
-          aria-hidden="true"
-        ></span>
       </button>
     </h3>
   );

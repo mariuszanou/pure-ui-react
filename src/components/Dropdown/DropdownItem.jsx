@@ -1,9 +1,7 @@
-import { useEffect, useRef, useCallback } from "react";
-
 import { useDropdown } from "./hooks/useDropdown.js";
 
 export function DropdownItem({ children, onSelect, disabled = false }) {
-  const { close } = useDropdown();
+  const { close, triggerRef } = useDropdown();
 
   function handleClick() {
     if (disabled) {
@@ -13,6 +11,8 @@ export function DropdownItem({ children, onSelect, disabled = false }) {
     onSelect?.();
 
     close();
+
+    triggerRef.current?.focus();
   }
 
   return (

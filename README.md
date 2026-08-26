@@ -1,16 +1,41 @@
-# React + Vite
+# PureUI React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+PureUI React is a reusable React component library built as part of my frontend development portfolio.
 
-Currently, two official plugins are available:
+The project focuses on building accessible, reusable UI primitives while developing practical React skills around component composition, state management, context, keyboard interaction, and reusable component APIs.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Components
 
-## React Compiler
+- Accordion
+- Dropdown
+- Modal
+- Tabs
+- Toast
+- Tooltip
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Reusable React components
+- Compound component APIs
+- Controlled and uncontrolled state
+- React Context
+- Keyboard navigation
+- Focus management
+- Accessibility-focused markup
+- ARIA attributes
+- Responsive positioning
+- Portal-based overlays
+- Middleware-based overlay positioning
+- Automatic and manual tab activation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Component Overview
+
+### Accordion
+
+Expandable content sections supporting single and multiple open items.
+
+```jsx
+<Accordion>
+  <Accordion.Item value="one">...</Accordion.Item>
+</Accordion>
+```

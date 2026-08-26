@@ -68,7 +68,10 @@ export function usePosition({
       return;
     }
 
-    scheduleUpdate();
+    // Compute synchronously on open so the very first paint lands in
+    // the right place. rAF-scheduled updates (below) are for resize/
+    // scroll, where a frame of lag is fine — the initial open is not.
+    updatePosition();
 
     window.addEventListener("resize", scheduleUpdate);
 
@@ -92,7 +95,7 @@ export function usePosition({
 
       cancelAnimationFrame(rafId.current);
     };
-  }, [isOpen, scheduleUpdate, triggerRef, overlayRef]);
+  }, [isOpen, scheduleUpdate, updatePosition, triggerRef, overlayRef]);
 
   return position;
 }

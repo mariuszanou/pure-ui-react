@@ -1,14 +1,17 @@
 /**
  * Detects viewport overflow.
+ *
+ * x/y here are viewport-relative (same space as getBoundingClientRect),
+ * so the boundaries must be too — no scrollX/scrollY added.
  */
 export function detectOverflow({ x, y, overlayRect, padding = 8 }) {
-  const left = window.scrollX + padding;
+  const left = padding;
 
-  const top = window.scrollY + padding;
+  const top = padding;
 
-  const right = window.scrollX + window.innerWidth - padding;
+  const right = window.innerWidth - padding;
 
-  const bottom = window.scrollY + window.innerHeight - padding;
+  const bottom = window.innerHeight - padding;
 
   return {
     left: x < left,

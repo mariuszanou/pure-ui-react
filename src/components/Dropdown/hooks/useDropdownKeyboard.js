@@ -70,6 +70,12 @@ export function useDropdownKeyboard({ enabled, menuRef, triggerRef, close }) {
           triggerRef.current?.focus();
           break;
 
+        case "Tab":
+          // Don't trap focus — just close the menu and let Tab move
+          // on normally, per the WAI-ARIA Menu Button pattern.
+          close();
+          break;
+
         case "Enter":
         case " ":
         case "Spacebar":

@@ -1,0 +1,357 @@
+/* ==========================================================================
+   Demo page chrome — hero, nav, spec plate, stage.
+   Reuses existing design tokens (--bg, --surface, --surface-2, --border,
+   --text, --text-2, --text-3, --accent, --sans, --radius, --ease-out-expo).
+   --mono falls back to 'DM Mono'.
+   ========================================================================== */
+
+.demo-page {
+  min-height: 100vh;
+  background: var(--bg, #0b0c0f);
+  color: var(--text);
+}
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 3rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+
+.demo-content {
+  min-width: 0;
+}
+
+/* ---------- Sidebar nav ---------- */
+
+.demo-nav {
+  position: sticky;
+  top: 3rem;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-top: 6.5rem;
+}
+
+.demo-nav__link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 2px solid transparent;
+  color: var(--text-3);
+  text-decoration: none;
+  font-family: var(--mono, "DM Mono", monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.demo-nav__index {
+  opacity: 0.55;
+}
+
+.demo-nav__link:hover {
+  color: var(--text-2);
+}
+
+.demo-nav__link.is-active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .demo-layout {
+    grid-template-columns: 1fr;
+    padding: 0 1.25rem 4rem;
+  }
+
+  .demo-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 1rem 0.25rem;
+    margin: 0 -1.25rem;
+    padding-left: 1.25rem;
+    background: rgba(11, 12, 15, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .demo-nav__link {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  .demo-nav__link.is-active {
+    border-left-color: transparent;
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.demo-hero {
+  padding: 6rem 0 4rem;
+}
+
+.demo-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono, "DM Mono", monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin: 0 0 1.5rem;
+}
+
+.demo-hero__eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.demo-hero__title {
+  font-family: var(--sans);
+  font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+}
+
+.demo-hero__title span {
+  display: block;
+  color: var(--accent);
+}
+
+.demo-hero__desc {
+  max-width: 46ch;
+  color: var(--text-2);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0 0 2rem;
+}
+
+.demo-hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tag {
+  font-family: var(--mono, "DM Mono", monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+}
+
+/* ---------- Section wrapper ---------- */
+
+.demo-section {
+  padding: 4.5rem 0;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 5rem;
+}
+
+.demo-section:first-of-type {
+  border-top: none;
+}
+
+.demo-section__desc {
+  max-width: 62ch;
+  color: var(--text-2);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin: 0 0 2rem;
+}
+
+.demo-section__desc code {
+  font-family: var(--mono, "DM Mono", monospace);
+  font-size: 0.85em;
+  color: var(--accent);
+  background: var(--surface-2);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+/* ---------- Spec plate (signature element) ---------- */
+
+.spec-plate {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  margin-bottom: 1.5rem;
+}
+
+.spec-plate::before,
+.spec-plate::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.spec-plate::before {
+  left: 9px;
+}
+
+.spec-plate::after {
+  right: 9px;
+}
+
+.spec-plate__index {
+  font-family: var(--mono, "DM Mono", monospace);
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.spec-plate__meta {
+  min-width: 0;
+}
+
+.spec-plate__meta h2 {
+  font-family: var(--sans);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+  color: var(--text);
+}
+
+.spec-plate__pattern {
+  font-family: var(--mono, "DM Mono", monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.spec-plate__tags {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.spec-plate__tag {
+  font-family: var(--mono, "DM Mono", monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+  color: var(--text-3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.2rem 0.55rem;
+}
+
+/* ---------- Stage (live demo container) ---------- */
+
+.stage {
+  position: relative;
+  padding: 3rem 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: -9px -9px;
+  margin-bottom: 1.5rem;
+}
+
+.stage__label {
+  position: absolute;
+  top: 0.85rem;
+  left: 1.1rem;
+  font-family: var(--mono, "DM Mono", monospace);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+
+.stage__content {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.stage__content--block {
+  display: block;
+}
+
+/* ---------- Variant explainer rows ---------- */
+
+.variant {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px dashed var(--border);
+}
+
+.variant:first-child {
+  border-top: none;
+}
+
+.variant__flag {
+  flex-shrink: 0;
+  width: 8rem;
+  font-family: var(--mono, "DM Mono", monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-top: 0.15rem;
+}
+
+.variant__body h3 {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  color: var(--text);
+}
+
+.variant__body p {
+  color: var(--text-2);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 58ch;
+}
+
+@media (max-width: 600px) {
+  .variant {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .variant__flag {
+    width: auto;
+  }
+}
