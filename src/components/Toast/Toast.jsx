@@ -6,6 +6,13 @@ export function Toast({ title, message, type, duration, action, onDismiss }) {
   const remainingRef = useRef(duration);
 
   function startTimer() {
+    // Non-finite or non-positive durations mean "don't auto-dismiss".
+    // Without this guard, setTimeout coerces Infinity to ~0ms and the
+    // toast would vanish almost immediately instead of staying put.
+    if (!Number.isFinite(remainingRef.current) || remainingRef.current <= 0) {
+      return;
+    }
+
     startTimeRef.current = Date.now();
 
     timeoutRef.current = setTimeout(() => {
@@ -38,11 +45,13 @@ export function Toast({ title, message, type, duration, action, onDismiss }) {
   return (
     <div
       className={`toast toast--${type}`}
-      role="status"
+      role={type === "error" ? "alert" : "status"}
       onMouseEnter={pauseTimer}
       onMouseLeave={resumeTimer}
+      onFocus={pauseTimer}
+      onBlur={resumeTimer}
     >
-      <div className="toast__content">
+      <div className="toast__body">
         {title && <div className="toast__title">{title}</div>}
 
         <div className="toast__message">{message}</div>

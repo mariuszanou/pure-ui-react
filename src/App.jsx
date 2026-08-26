@@ -37,6 +37,7 @@ function SpecPlate({ index, name, pattern, tags }) {
 
 export default function App() {
   const [open, setOpen] = useState(false);
+  const [longOpen, setLongOpen] = useState(false);
   const [activeId, setActiveId] = useState(NAV_ITEMS[0].id);
 
   const toast = useToast();
@@ -133,11 +134,13 @@ export default function App() {
 
             <p className="demo-section__desc">
               A focus-trapped dialog for confirmations, forms, and anything that
-              needs the rest of the page to wait.
+              needs the rest of the page to wait. <code>Tab</code> cycles inside
+              it, <code>Escape</code> closes it, and closing it — either way —
+              hands focus back to whatever opened it.
             </p>
 
             <div className="stage">
-              <span className="stage__label">Live demo</span>
+              <span className="stage__label">Confirmation dialog</span>
               <div className="stage__content">
                 <button
                   className="btn btn-primary btn-lg"
@@ -183,6 +186,84 @@ export default function App() {
                 </Modal>
               </div>
             </div>
+
+            <div className="variant">
+              <span className="variant__flag">Keyboard</span>
+              <div className="variant__body">
+                <h3>Trapped, not just styled</h3>
+                <p>
+                  Tab and Shift+Tab cycle only through the dialog's own buttons
+                  — they can't reach the page behind it. Escape closes it from
+                  anywhere inside.
+                </p>
+              </div>
+            </div>
+
+            <div className="variant">
+              <span className="variant__flag">Scroll lock</span>
+              <div className="variant__body">
+                <h3>The page behind it stays put</h3>
+                <p>
+                  Background scrolling is locked while the dialog is open, and
+                  your scroll position is restored exactly once it closes — no
+                  jump to the top.
+                </p>
+              </div>
+            </div>
+
+            <div className="stage">
+              <span className="stage__label">Long content</span>
+              <div className="stage__content">
+                <button
+                  className="btn btn-secondary btn-md"
+                  onClick={() => setLongOpen(true)}
+                >
+                  Open Changelog
+                </button>
+
+                <Modal
+                  isOpen={longOpen}
+                  onClose={() => setLongOpen(false)}
+                  title="What's new"
+                  description="A running log of recent changes."
+                  footer={
+                    <button
+                      className="btn btn-primary btn-md"
+                      onClick={() => setLongOpen(false)}
+                    >
+                      Done
+                    </button>
+                  }
+                >
+                  <div className="scroll-content">
+                    <p>
+                      <strong>v2.4</strong> — Accordion panels now animate
+                      height instead of snapping open, and disabled items are
+                      skipped by keyboard navigation entirely.
+                    </p>
+                    <p>
+                      <strong>v2.3</strong> — Dropdown menus reposition
+                      correctly at any scroll offset, and selecting an item
+                      returns focus to the trigger.
+                    </p>
+                    <p>
+                      <strong>v2.2</strong> — Tooltips are announced via{" "}
+                      <code>aria-describedby</code> on both hover and keyboard
+                      focus, and dismiss on Escape.
+                    </p>
+                    <p>
+                      <strong>v2.1</strong> — Modal dialogs trap focus, lock
+                      background scroll, and restore both on close.
+                    </p>
+                    <p>
+                      <strong>v2.0</strong> — Full rewrite from vanilla JS to
+                      React, keeping the same zero-dependency,
+                      accessibility-first foundation.
+                    </p>
+                  </div>
+                </Modal>
+              </div>
+            </div>
           </section>
 
           {/* Toast */}
@@ -201,7 +282,7 @@ export default function App() {
             </p>
 
             <div className="stage">
-              <span className="stage__label">Live demo</span>
+              <span className="stage__label">Types</span>
               <div className="stage__content">
                 <button
                   className="btn btn-success btn-md"
@@ -254,7 +335,37 @@ export default function App() {
                 >
                   Warning Toast
                 </button>
+              </div>
+            </div>
 
+            <div className="variant">
+              <span className="variant__flag">Errors</span>
+              <div className="variant__body">
+                <h3>Interrupts, doesn't just appear</h3>
+                <p>
+                  Error toasts use <code>role="alert"</code> so a screen reader
+                  announces them right away; every other type uses{" "}
+                  <code>role="status"</code> and waits politely for a pause in
+                  speech.
+                </p>
+              </div>
+            </div>
+
+            <div className="variant">
+              <span className="variant__flag">Hover & focus</span>
+              <div className="variant__body">
+                <h3>Pauses either way</h3>
+                <p>
+                  The dismissal timer pauses on mouse hover <em>and</em> on
+                  keyboard focus — tabbing to a toast's action button won't have
+                  it vanish out from under you mid-interaction.
+                </p>
+              </div>
+            </div>
+
+            <div className="stage">
+              <span className="stage__label">Duration, actions & stacking</span>
+              <div className="stage__content">
                 <button
                   className="btn btn-secondary btn-md"
                   onClick={() =>
@@ -580,14 +691,13 @@ export default function App() {
               index="06"
               name="Tabs"
               pattern="WAI-ARIA: Tabs Pattern"
-              tags={["Automatic", "Manual", "Roving tabindex"]}
+              tags={["Automatic", "Manual", "Vertical"]}
             />
 
             <p className="demo-section__desc">
               A set of panels shown one at a time, switched by an associated
-              list of triggers. Supports both automatic activation (arrow keys
-              switch immediately) and manual activation (arrow keys move focus,
-              Enter/Space selects).
+              list of triggers, with a roving <code>tabindex</code> so only the
+              active trigger sits in the page's tab order.
             </p>
 
             <div className="stage">
@@ -618,6 +728,30 @@ export default function App() {
               </div>
             </div>
 
+            <div className="variant">
+              <span className="variant__flag">Automatic</span>
+              <div className="variant__body">
+                <h3>Arrow keys select immediately</h3>
+                <p>
+                  Moving focus with the arrow keys switches the panel right away
+                  — good for a short list where switching is cheap.
+                </p>
+              </div>
+            </div>
+
+            <div className="variant">
+              <span className="variant__flag">Manual</span>
+              <div className="variant__body">
+                <h3>Arrow keys just move focus</h3>
+                <p>
+                  Arrow keys move between triggers without switching anything;{" "}
+                  <code>Enter</code> or <code>Space</code> commits the selection
+                  — safer when switching is expensive, like triggering a network
+                  request.
+                </p>
+              </div>
+            </div>
+
             <div className="stage">
               <span className="stage__label">Activation: manual</span>
               <div className="stage__content stage__content--block">
@@ -643,6 +777,55 @@ export default function App() {
                   <Tabs.Panel value="notifications">
                     <h4>Notifications</h4>
                     <p>Configure notification preferences.</p>
+                  </Tabs.Panel>
+                </Tabs>
+              </div>
+            </div>
+
+            <div className="variant">
+              <span className="variant__flag">Orientation</span>
+              <div className="variant__body">
+                <h3>Arrow keys follow the axis</h3>
+                <p>
+                  A vertical tab list responds to ArrowUp/ArrowDown instead of
+                  ArrowLeft/ArrowRight — Home and End still jump to the first
+                  and last tab either way. Disabled tabs are skipped by all of
+                  them.
+                </p>
+              </div>
+            </div>
+
+            <div className="stage">
+              <span className="stage__label">
+                Orientation: vertical, with a disabled tab
+              </span>
+              <div className="stage__content stage__content--block">
+                <Tabs
+                  defaultValue="general"
+                  orientation="vertical"
+                  activationMode="automatic"
+                >
+                  <Tabs.List>
+                    <Tabs.Trigger value="general">General</Tabs.Trigger>
+                    <Tabs.Trigger value="billing" disabled>
+                      Billing (locked)
+                    </Tabs.Trigger>
+                    <Tabs.Trigger value="members">Members</Tabs.Trigger>
+                  </Tabs.List>
+
+                  <Tabs.Panel value="general">
+                    <h4>General</h4>
+                    <p>Workspace name, timezone, and default language.</p>
+                  </Tabs.Panel>
+
+                  <Tabs.Panel value="billing">
+                    <h4>Billing</h4>
+                    <p>Available once a payment method is added.</p>
+                  </Tabs.Panel>
+
+                  <Tabs.Panel value="members">
+                    <h4>Members</h4>
+                    <p>Invite teammates and manage their roles.</p>
                   </Tabs.Panel>
                 </Tabs>
               </div>

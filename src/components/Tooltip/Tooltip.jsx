@@ -36,7 +36,7 @@ export function Tooltip({ children, content, placement = "top" }) {
     <>
       <span
         ref={triggerRef}
-        className="rui-tooltip-trigger"
+        className="tooltip-trigger"
         onMouseEnter={() => setIsOpen(true)}
         onMouseLeave={hide}
         onFocus={() => setIsOpen(true)}

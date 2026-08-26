@@ -1,8 +1,8 @@
-.rui-tooltip-trigger {
+.tooltip-trigger {
   display: inline-flex;
 }
 
-.rui-tooltip {
+.tooltip {
   padding: 0.5rem 0.75rem;
 
   max-width: 280px;

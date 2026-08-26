@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import { TabsContext } from "./TabsContext.jsx";
 
@@ -20,13 +20,16 @@ export function Tabs({
 
   const value = isControlled ? controlledValue : internalValue;
 
-  function setValue(nextValue) {
-    if (!isControlled) {
-      setInternalValue(nextValue);
-    }
+  const setValue = useCallback(
+    (nextValue) => {
+      if (!isControlled) {
+        setInternalValue(nextValue);
+      }
 
-    onValueChange?.(nextValue);
-  }
+      onValueChange?.(nextValue);
+    },
+    [isControlled, onValueChange],
+  );
 
   const contextValue = useMemo(
     () => ({
@@ -35,12 +38,12 @@ export function Tabs({
       orientation,
       activationMode,
     }),
-    [value, orientation, activationMode],
+    [value, setValue, orientation, activationMode],
   );
 
   return (
     <TabsContext.Provider value={contextValue}>
-      <div className="rui-tabs">{children}</div>
+      <div className={`tabs tabs--${orientation}`}>{children}</div>
     </TabsContext.Provider>
   );
 }

@@ -36,7 +36,7 @@ export function TabsList({ children }) {
       ref={listRef}
       role="tablist"
       aria-orientation={orientation}
-      className={`rui-tabs__list rui-tabs__list--${orientation}`}
+      className={`tabs__list tabs__list--${orientation}`}
     >
       {children}
     </div>

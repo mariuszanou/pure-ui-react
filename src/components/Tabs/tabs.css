@@ -1,20 +1,27 @@
-.rui-tabs {
+.tabs {
   width: 100%;
 }
 
-.rui-tabs__list {
+.tabs--vertical {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.tabs__list {
   display: flex;
   gap: 0.25rem;
-  border-bottom: 1px solid #d1d5db;
+  border-bottom: 1px solid var(--border);
 }
 
-.rui-tabs__list--vertical {
+.tabs__list--vertical {
   flex-direction: column;
+  flex-shrink: 0;
   border-bottom: 0;
-  border-right: 1px solid #d1d5db;
+  border-right: 1px solid var(--border);
 }
 
-.rui-tabs__trigger {
+.tabs__trigger {
   position: relative;
 
   padding: 0.625rem 1rem;
@@ -22,7 +29,7 @@
   border: 0;
   background: transparent;
 
-  color: #4b5563;
+  color: var(--text-2);
 
   font: inherit;
   cursor: pointer;
@@ -32,21 +39,21 @@
     background-color 160ms ease;
 }
 
-.rui-tabs__trigger:hover {
-  background: #f3f4f6;
+.tabs__trigger:hover {
+  background: var(--surface-2);
 }
 
-.rui-tabs__trigger:focus-visible {
-  outline: 2px solid currentColor;
+.tabs__trigger:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.rui-tabs__trigger.is-active {
-  color: #111827;
+.tabs__trigger.is-active {
+  color: var(--accent);
   font-weight: 600;
 }
 
-.rui-tabs__trigger.is-active::after {
+.tabs__trigger.is-active::after {
   content: "";
 
   position: absolute;
@@ -60,11 +67,11 @@
   background: currentColor;
 }
 
-.rui-tabs__list--vertical .rui-tabs__trigger {
+.tabs__list--vertical .tabs__trigger {
   text-align: left;
 }
 
-.rui-tabs__list--vertical .rui-tabs__trigger.is-active::after {
+.tabs__list--vertical .tabs__trigger.is-active::after {
   top: 0;
   right: -1px;
   bottom: 0;
@@ -74,18 +81,21 @@
   height: auto;
 }
 
-.rui-tabs__trigger:disabled {
+.tabs__trigger:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.rui-tabs__panel {
+.tabs__panel {
+  flex: 1;
+  min-width: 0;
+
   padding: 1rem 0;
 
   outline: none;
 }
 
-.rui-tabs__panel:focus-visible {
-  outline: 2px solid currentColor;
+.tabs__panel:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

@@ -5,8 +5,8 @@ export function TabsPanel({ value, children }) {
 
   const isActive = activeValue === value;
 
-  const triggerId = `rui-tab-${value}`;
-  const panelId = `rui-tabpanel-${value}`;
+  const triggerId = `tab-${value}`;
+  const panelId = `tabpanel-${value}`;
 
   return (
     <div
@@ -15,7 +15,7 @@ export function TabsPanel({ value, children }) {
       aria-labelledby={triggerId}
       hidden={!isActive}
       tabIndex={0}
-      className={`rui-tabs__panel ${isActive ? "is-active" : ""}`}
+      className={`tabs__panel ${isActive ? "is-active" : ""}`}
     >
       {children}
     </div>

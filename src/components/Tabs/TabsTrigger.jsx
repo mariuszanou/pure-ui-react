@@ -5,8 +5,8 @@ export function TabsTrigger({ value, disabled = false, children }) {
 
   const isActive = activeValue === value;
 
-  const triggerId = `rui-tab-${value}`;
-  const panelId = `rui-tabpanel-${value}`;
+  const triggerId = `tab-${value}`;
+  const panelId = `tabpanel-${value}`;
 
   return (
     <button
@@ -18,7 +18,7 @@ export function TabsTrigger({ value, disabled = false, children }) {
       aria-selected={isActive}
       aria-controls={panelId}
       tabIndex={isActive ? 0 : -1}
-      className={`rui-tabs__trigger ${isActive ? "is-active" : ""}`}
+      className={`tabs__trigger ${isActive ? "is-active" : ""}`}
       onClick={() => {
         if (!disabled) {
           setValue(value);
