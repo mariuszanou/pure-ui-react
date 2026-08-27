@@ -43,7 +43,7 @@ export function Overlay({
       <Portal>
         <div
           ref={overlayRef}
-          className={`rui-overlay rui-overlay--${position.placement}`}
+          className={`overlay overlay--${position.placement}`}
           style={{
             position: "absolute",
 
@@ -51,16 +51,16 @@ export function Overlay({
 
             top: position.y,
 
-            "--rui-overlay-arrow-x":
+            "--overlay-arrow-x":
               position.arrow.x != null ? `${position.arrow.x}px` : undefined,
 
-            "--rui-overlay-arrow-y":
+            "--overlay-arrow-y":
               position.arrow.y != null ? `${position.arrow.y}px` : undefined,
           }}
         >
           {children}
 
-          {arrow && <span className="rui-overlay__arrow" aria-hidden="true" />}
+          {arrow && <span className="overlay__arrow" aria-hidden="true" />}
         </div>
       </Portal>
     </OverlayContext.Provider>
