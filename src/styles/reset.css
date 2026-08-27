@@ -118,7 +118,6 @@ html {
 body {
   font-family: var(--sans);
   width: 100%;
-  padding: 2rem;
   font-size: 1.6rem;
   line-height: 1.6;
   min-height: 100vh;
